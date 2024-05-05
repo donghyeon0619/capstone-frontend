@@ -73,6 +73,11 @@ export default {
         .signInWithEmailAndPassword(this.email, this.password)
         .then(() => {
           alert('로그인 완료!');
+<<<<<<< Updated upstream
+=======
+          localStorage.setItem('isLoggedIn', 'true')
+          this.$router.push('/')
+>>>>>>> Stashed changes
         })
         .catch((err) => {
           alert('에러 : ' + err.message);
