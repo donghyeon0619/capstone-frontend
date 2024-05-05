@@ -3,7 +3,7 @@
     <v-row align="center" justify="center" class="fill-height">
 
       <!-- 왼쪽 섹션: 로고와 배경 색상 -->
-      <v-col cols="12" md="6" class="d-flex justify-center align-center" style="background-color: #000080;">
+      <v-col cols="12" md="6" class="d-flex justify-center align-center" style="background-color: #2926B4;">
         <v-img
           :src="require('@/assets/esglogo.png')"
           alt="ESG Solutions Logo"
@@ -73,11 +73,8 @@ export default {
         .signInWithEmailAndPassword(this.email, this.password)
         .then(() => {
           alert('로그인 완료!');
-<<<<<<< Updated upstream
-=======
           localStorage.setItem('isLoggedIn', 'true')
           this.$router.push('/')
->>>>>>> Stashed changes
         })
         .catch((err) => {
           alert('에러 : ' + err.message);
