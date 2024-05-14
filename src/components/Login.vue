@@ -3,15 +3,17 @@
     <v-row>
       <!-- 왼쪽 섹션: 로고와 배경 색상 -->
       <v-col cols="12" md="6" style="background-color: #2926B4;">
+      
         <v-img
           :src="require('@/assets/esglogo.svg')"
           alt="ESG Solutions Logo"
         ></v-img>
+      
       </v-col>
 
       <!-- 오른쪽 섹션: 로그인 폼 -->
       <v-col cols="12" md="6">
-        <h1 class="headline mb-3">로그인</h1>
+        <h1 class="headline mb-3" center>로그인</h1>
         <v-form @submit.prevent="login">
           <v-text-field
             v-model="email"

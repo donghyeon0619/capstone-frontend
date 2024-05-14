@@ -35,6 +35,7 @@
                 <v-icon left>mdi-trash-can</v-icon>
                 폐기물
             </v-btn>
+            
         </div>
 
         <v-data-table
