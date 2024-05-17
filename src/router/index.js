@@ -5,6 +5,7 @@ import Login from '@/components/Login'
 import SignUp from '@/components/SignUp'
 import Response from '@/components/Response.vue'
 import Dashboard from '@/views/Dashboard.vue'
+import index from '@/views/index.vue'
 import Scope from '@/views/Scope'
 import Solutions from '@/views/Solutions' // 추가 필요
 import Consulting from '@/views/Consulting' // 추가 필요
@@ -56,6 +57,11 @@ export default new Router({
           path: 'home',
           name: 'Home',
           component: Dashboard
+        },
+        {
+          path: 'index',
+          name: 'index',
+          component: index
         },
         {
           path: 'scope',

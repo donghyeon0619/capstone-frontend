@@ -1,3 +1,13 @@
 <template>
-    <h1>esg 컨설팅 및 인증</h1>
+    <v-container>
+        <v-row>
+            <v-col>
+                <h1>ESG 컨설턴트 찾기</h1>
+                <br>
+                <v-row>
+                    <v-text-field v-model="search" placeholder="Search" append-icon="mdi-magnify" solo></v-text-field>
+                </v-row>
+            </v-col>
+        </v-row>
+    </v-container>
 </template>
