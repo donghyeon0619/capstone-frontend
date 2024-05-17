@@ -9,11 +9,13 @@
       </v-tabs>
     <br>
     <v-row>
-      <v-btn color="#2926B4" dark><v-icon left>mdi-car</v-icon>이동연소</v-btn>
-      <v-btn color="#2926B4" dark><v-icon left>mdi-cog</v-icon>고정연소</v-btn>
-      <v-btn color="#2926B4" dark><v-icon left>mdi-recycle</v-icon>공정배출</v-btn>
-      <v-btn color="#2926B4" dark><v-icon left>mdi-cloud-upload</v-icon>탈루배출</v-btn>
-      <v-btn color="#2926B4" dark><v-icon left>mdi-trash-can</v-icon>폐기물</v-btn>
+      <v-btn-toggle v-model="toggle" color="#2926B4" mandatory>
+      <v-btn><v-icon left>mdi-car</v-icon>이동연소</v-btn>
+      <v-btn><v-icon left>mdi-cog</v-icon>고정연소</v-btn>
+      <v-btn><v-icon left>mdi-recycle</v-icon>공정배출</v-btn>
+      <v-btn><v-icon left>mdi-cloud-upload</v-icon>탈루배출</v-btn>
+      <v-btn><v-icon left>mdi-trash-can</v-icon>폐기물</v-btn>
+    </v-btn-toggle>
     </v-row>
     <br>
     <v-data-table :headers="headers" :itmes="records"></v-data-table></v-container>

@@ -17,12 +17,14 @@
         <v-form @submit.prevent="login">
           <v-text-field
             v-model="email"
+            prepend-inner-icon="mdi-account-circle"
             label="이메일을 입력해주세요."
             outlined
             dense
           ></v-text-field>
           <v-text-field
             v-model="password"
+            prepend-inner-icon="mdi-lock"
             label="비밀번호를 입력해주세요."
             type="password"
             outlined
