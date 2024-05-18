@@ -1,20 +1,12 @@
 <template>
   <v-container fluid>
     <v-row>
-      <!-- 왼쪽 섹션: 로고와 배경 색상 -->
-      <v-col cols="12" md="6" style="background-color: #2926B4;">
-      
-        <v-img
-          :src="require('@/assets/esglogo.svg')"
-          alt="ESG Solutions Logo"
-        ></v-img>
-      
+      <v-col cols="6" class="left-section">
+        <v-img :src="require('@/assets/esglogo.svg')" alt="ESG Solutions Logo" class="logo"></v-img>
       </v-col>
-
-      <!-- 오른쪽 섹션: 로그인 폼 -->
-      <v-col cols="12" md="6">
-        <h1 class="headline mb-3" center>로그인</h1>
-        <v-form @submit.prevent="login">
+      <v-col cols="6" class="right-section">
+        <div class="login-form">
+          <h1>로그인</h1>
           <v-text-field
             v-model="email"
             prepend-inner-icon="mdi-account-circle"
@@ -30,25 +22,16 @@
             outlined
             dense
           ></v-text-field>
-          <v-btn
-            color= "#2926B4"
-            text-color="white"
-            block
-            type="submit"
-          >
-            로그인
-          </v-btn>
-        </v-form>
-        <div class="mt-3">
-          계정이 없으신가요? <router-link to="/signup">회원가입</router-link>
+          <v-btn color="#2926B4" block @click="login" dark>로그인</v-btn>
+          <p>
+            계정이 없으신가요?
+            <router-link to="/signup">회원가입</router-link>
+          </p>
         </div>
       </v-col>
     </v-row>
   </v-container>
 </template>
-
-
-
 
 <script>
 import firebase from 'firebase';
@@ -68,8 +51,8 @@ export default {
         .signInWithEmailAndPassword(this.email, this.password)
         .then(() => {
           alert('로그인 완료!');
-          localStorage.setItem('isLoggedIn', 'true')
-          this.$router.push('/')
+          localStorage.setItem('isLoggedIn', 'true');
+          this.$router.push('/');
         })
         .catch((err) => {
           alert('에러 : ' + err.message);
@@ -79,7 +62,39 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
+.left-section {
+  background-color: #2926B4;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
+.right-section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+}
 
+.logo {
+  width: 60%;
+}
+
+.login-form {
+  width: 80%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-form h1 {
+  margin-bottom: 30px;
+  color: #2926B4;
+}
+
+.login-form p {
+  margin-top: 20px;
+}
 </style>
