@@ -5,11 +5,11 @@ import Login from '@/components/Login'
 import SignUp from '@/components/SignUp'
 import Response from '@/components/Response.vue'
 import Dashboard from '@/views/Dashboard.vue'
-import index from '@/views/index.vue'
+import Index from '@/views/index.vue'
 import Scope from '@/views/Scope'
-import Solutions from '@/views/Solutions' // 추가 필요
-import Consulting from '@/views/Consulting' // 추가 필요
-import Report from '@/views/Report' // 추가 필요
+import Solutions from '@/views/Solutions'
+import Consulting from '@/views/Consulting'
+import Report from '@/views/Report'
 
 Vue.use(Router)
 
@@ -47,21 +47,16 @@ export default new Router({
       path: '/',
       name: 'Dashboard',
       component: Dashboard,
-      beforeEnter: requireAuth, // 로그인 필요
+      beforeEnter: requireAuth,
       children: [
         {
           path: '',
-          redirect: { name: 'Home' } // '/' 접속 시 자동으로 Home으로 리다이렉트
-        },
-        {
-          path: 'home',
-          name: 'Home',
-          component: Dashboard
+          redirect: { name: 'Index' }
         },
         {
           path: 'index',
-          name: 'index',
-          component: index
+          name: 'Index',
+          component: Index
         },
         {
           path: 'scope',

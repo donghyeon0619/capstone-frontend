@@ -8,7 +8,7 @@
           </v-list-item-content>
         </v-list-item>
 
-        <v-list-item link :to="{ name: 'index' }" @click="updateTitle('Dashboard')">
+        <v-list-item link :to="{ name: 'Index' }" @click="updateTitle('Dashboard')">
           <v-list-item-icon>
             <v-icon>mdi-home</v-icon>
           </v-list-item-icon>
