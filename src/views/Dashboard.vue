@@ -43,15 +43,7 @@
             <v-list-item-title>ESG 컨설팅 및 인증</v-list-item-title>
           </v-list-item-content>
         </v-list-item>
-
-        <v-list-item link :to="{ name: 'Report' }" @click="updateTitle('AI 지속가능경영보고서')">
-          <v-list-item-icon>
-            <v-icon>mdi-account</v-icon>
-          </v-list-item-icon>
-          <v-list-item-content>
-            <v-list-item-title>AI 지속가능경영보고서</v-list-item-title>
-          </v-list-item-content>
-        </v-list-item>
+        
       </v-list>
     </v-navigation-drawer>
 

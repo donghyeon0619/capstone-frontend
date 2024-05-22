@@ -1,46 +1,15 @@
 <template>
   <div class="sign-up">
     <p>회원가입</p>
-    <input
-      v-model="email"
-      type="text"
-      placeholder="이메일을 입력하세요."
-    ><br>
-    <input
-      v-model="password"
-      type="password"
-      placeholder="비밀번호를 입력하세요"
-    ><br>
-    <input
-      type="password"
-      placeholder="비밀번호를 한 번 더 입력하세요"
-    ><br>
+    <input v-model="email" type="text" placeholder="이메일을 입력하세요."><br>
+    <input v-model="password" type="password" placeholder="비밀번호를 입력하세요"><br>
+    <input type="password" placeholder="비밀번호를 한 번 더 입력하세요"><br>
     <p>회사 정보</p>
-    <input
-      v-model="companyName"
-      type="text"
-      placeholder="회사명을 입력하세요."
-    ><br>
-    <input
-      v-model="managerName"
-      type="text"
-      placeholder="담당자 성함"
-    >
-    <input
-      v-model="managerContact"
-      type="text"
-      placeholder="담당자연락처"
-    ><br>
-    <input
-      v-model="department"
-      type="text"
-      placeholder="부서명을 입력해주세요."
-    ><br>
-    <input
-      v-model="businessField"
-      type="text"
-      placeholder="사업분야"
-    ><br>
+    <input v-model="companyName" type="text" placeholder="회사명을 입력하세요."><br>
+    <input v-model="managerName" type="text" placeholder="담당자 성함">
+    <input v-model="managerContact" type="text" placeholder="담당자연락처"><br>
+    <input v-model="department" type="text" placeholder="부서명을 입력해주세요."><br>
+    <input v-model="businessField" type="text" placeholder="사업분야"><br>
     <p>수출기업 여부</p> 
     <button @click="setExportStatus(true)">
       수출기업

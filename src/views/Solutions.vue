@@ -6,11 +6,29 @@
             <span>Paid</span>
           </v-expansion-panel-header>
           <v-expansion-panel-content>
-            <v-data-table
-              :headers="headers"
-              :items="items"
-              class="elevation-1"
-            >
+            <v-data-table :headers="headers" :items="items" class="elevation-1">
+              <template v-slot:item.image="{ item }">
+                <v-img :src="item.image" max-width="75" max-height="75"></v-img>
+              </template>
+              <template v-slot:footer>
+                <td colspan="2">총계</td>
+                <td>{{ totalParticipation }}</td>
+                <td>{{ totalNetZero }}</td>
+                <td></td>
+              </template>
+            </v-data-table>
+          </v-expansion-panel-content>
+        </v-expansion-panel>
+      </v-expansion-panels>
+      <br>
+
+      <v-expansion-panels>
+        <v-expansion-panel>
+          <v-expansion-panel-header>
+            <span>Unpaid</span>
+          </v-expansion-panel-header>
+          <v-expansion-panel-content>
+            <v-data-table :headers="headers" :items="items" class="elevation-1">
               <template v-slot:item.image="{ item }">
                 <v-img :src="item.image" max-width="75" max-height="75"></v-img>
               </template>

@@ -9,7 +9,6 @@ import Index from '@/views/index.vue'
 import Scope from '@/views/Scope'
 import Solutions from '@/views/Solutions'
 import Consulting from '@/views/Consulting'
-import Report from '@/views/Report'
 
 Vue.use(Router)
 
@@ -72,11 +71,6 @@ export default new Router({
           path: 'consulting',
           name: 'Consulting',
           component: Consulting
-        },
-        {
-          path: 'report',
-          name: 'Report',
-          component: Report
         }
       ]
     }
