@@ -1,39 +1,95 @@
 <template>
-    <v-container>
-        <v-row>
-            <v-col>
-                <h3>탄소배출 대시보드</h3>
-                
-            </v-col>
-            <v-col>
-                <h3>월별 배출량</h3>
-            </v-col>
-        </v-row>
-        <v-row>
-            <h3>배출 및 감독원</h3>
-            </v-row>
+  <v-container>
+    <v-row>
+      <v-col>
+        <h3>탄소배출 대시보드</h3>
+        <v-card color="gradient" class="mb-4">
+          <v-card-text>
+            <div>
+              <h3>총 배출량(tCO₂e)</h3>
+              <p>{{ emissions.total }}</p>
+            </div>
+            <div>
+              <p>Scope 1: {{ emissions.scope1 }}</p>
+              <p>Scope 2: {{ emissions.scope2 }}</p>
+              <p>Scope 3: {{ emissions.scope3 }}</p>
+            </div>
+          </v-card-text>
+        </v-card>
+        <v-card color="gradient">
+          <v-card-text>
+            <div>
+              <h3>총 감축량(tCO₂e)</h3>
+              <p>{{ reductions.total }}</p>
+            </div>
+            <div>
+              <p>Scope 1: {{ reductions.scope1 }}</p>
+              <p>Scope 2: {{ reductions.scope2 }}</p>
+              <p>Scope 3: {{ reductions.scope3 }}</p>
+            </div>
+          </v-card-text>
+        </v-card>
+      </v-col>
+      <v-col>
+        <h3>월별 배출량</h3>
+        <v-card color="white">
+          <v-card-text>
             <v-row>
-            <v-tabs color="#2926B4">
-                <v-tab>All Transactions</v-tab>
-                <v-tab>주요 배출원</v-tab>
-                <v-tab>주요 감축 솔루션</v-tab>
-            </v-tabs>
+              <v-col v-for="(value, month) in monthlyEmissions" :key="month">{{ month }}: {{ value }}</v-col>
             </v-row>
-            <v-row>
-                <v-data-table :headers="headers" :items="transactions">
-                    <template v-slot:item.amount="{ item }">
-                    <span :class="{'text--red': item.amount > 0, 'text--green': item.amount < 0}">
-                        {{ item.amount }}
-                    </span>
-                    </template>
-                     <template v-slot:item.actions="{ item }">
-                        <v-btn icon @click="download(item.id)">
-                            <v-icon>mdi-download</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table>
-            </v-row>      
-    </v-container>
+          </v-card-text>
+        </v-card>
+      </v-col>
+    </v-row>
+    <v-row>
+      <h3>배출 및 감독원</h3>
+    </v-row>
+    <v-row>
+      <v-tabs v-model="activeTab" color="#2926B4">
+        <v-tab>All Transactions</v-tab>
+        <v-tab>주요 배출원</v-tab>
+        <v-tab>주요 감축 솔루션</v-tab>
+      </v-tabs>
+    </v-row>
+    <v-row>
+      <v-data-table v-if="activeTab === 0" :headers="headers" :items="transactions">
+        <template v-slot:item.amount="{ item }">
+          <span :class="{'text--red': item.amount > 0, 'text--green': item.amount < 0}">
+            {{ item.amount }}
+          </span>
+        </template>
+        <template v-slot:item.actions="{ item }">
+          <v-btn icon @click="download(item.id)">
+            <v-icon>mdi-download</v-icon>
+          </v-btn>
+        </template>
+      </v-data-table>
+      <v-data-table v-else-if="activeTab === 1" :headers="headers" :items="emissionSources">
+        <template v-slot:item.amount="{ item }">
+          <span :class="{'text--red': item.amount > 0, 'text--green': item.amount < 0}">
+            {{ item.amount }}
+          </span>
+        </template>
+        <template v-slot:item.actions="{ item }">
+          <v-btn icon @click="download(item.id)">
+            <v-icon>mdi-download</v-icon>
+          </v-btn>
+        </template>
+      </v-data-table>
+      <v-data-table v-else-if="activeTab === 2" :headers="headers" :items="reductionSolutions">
+        <template v-slot:item.amount="{ item }">
+          <span :class="{'text--red': item.amount > 0, 'text--green': item.amount < 0}">
+            {{ item.amount }}
+          </span>
+        </template>
+        <template v-slot:item.actions="{ item }">
+          <v-btn icon @click="download(item.id)">
+            <v-icon>mdi-download</v-icon>
+          </v-btn>
+        </template>
+      </v-data-table>
+    </v-row>
+  </v-container>
 </template>
 
 <script>
@@ -42,6 +98,7 @@ import axios from 'axios';
 export default {
   data() {
     return {
+      activeTab: 0,
       headers: [
         { text: 'Description', value: 'description' },
         { text: 'Transaction ID', value: 'transaction_id' },
@@ -51,19 +108,53 @@ export default {
         { text: '상세 데이터', value: 'actions', sortable: false },
       ],
       transactions: [],
+      emissionSources: [], // 주요 배출원
+      reductionSolutions: [], // 주요 감축 솔루션
+      emissions: {
+        total: 0,
+        scope1: 0,
+        scope2: 0,
+        scope3: 0
+      },
+      reductions: {
+        total: 0,
+        scope1: 0,
+        scope2: 0,
+        scope3: 0
+      },
+      monthlyEmissions: {
+        Aug: 0,
+        Sep: 0,
+        Oct: 0,
+        Nov: 0,
+        Dec: 0,
+        Jan: 0
+      }
     }
   },
   created() {
-    this.fetchData();
+    this.fetchEmissionsData();
+    this.fetchTransactions();
   },
   methods: {
-    fetchData() {
+    fetchEmissionsData() {
+      axios.get('http://localhost:3000/api/emissions')
+        .then(response => {
+          this.emissions = response.data.emissions;
+          this.reductions = response.data.reductions;
+          this.monthlyEmissions = response.data.monthlyEmissions;
+        })
+        .catch(error => {
+          console.error('There was an error fetching emissions data!', error);
+        });
+    },
+    fetchTransactions() {
       axios.get('http://localhost:3000/api/transactions')
         .then(response => {
           this.transactions = response.data;
         })
         .catch(error => {
-          console.error('There was an error!', error);
+          console.error('There was an error fetching transactions!', error);
         });
     },
     download(id) {
@@ -81,6 +172,7 @@ export default {
 .text--green {
   color: green;
 }
+.mb-4 {
+  margin-bottom: 1rem;
+}
 </style>
-
-

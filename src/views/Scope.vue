@@ -4,34 +4,51 @@
     <h3>활성 배출원 Overview</h3>
     <br>
     <v-tabs v-model="tab" color="#2926B4">
-      <v-tab value="one">Scope1</v-tab>
-      <v-tab value="two">Scope2</v-tab>
+      <v-tab key="one">Scope1</v-tab>
+      <v-tab key="two">Scope2</v-tab>
     </v-tabs>
     <v-tabs-items v-model="tab">
-      <v-tab-item value="one">
-        
-          <v-row>
-            <v-btn-toggle v-model="toggle" color="#2926B4" mandatory>
-              <v-btn value="이동연소"><v-icon left>mdi-car</v-icon>이동연소</v-btn>
-              <v-btn value="고정연소"><v-icon left>mdi-cog</v-icon>고정연소</v-btn>
-              <v-btn value="공정배출"><v-icon left>mdi-recycle</v-icon>공정배출</v-btn>
-              <v-btn value="탈루배출"><v-icon left>mdi-cloud-upload</v-icon>탈루배출</v-btn>
-              <v-btn value="폐기물"><v-icon left>mdi-trash-can</v-icon>폐기물</v-btn>
-            </v-btn-toggle>
-          </v-row>
-          <br>
-          <v-data-table :headers="headers" :items="records"></v-data-table>
-        
+      <v-tab-item key="one">
+        <v-row class="mb-4">
+          <v-col
+            v-for="item in scope1Options" 
+            :key="item.value"
+            cols="auto"
+            class="px-2"
+          >
+            <v-btn 
+              :value="item.value"
+              @click="toggle = item.value"
+              :color="toggle === item.value ? '#2926B4' : 'default'"
+              class="mx-2 my-1"
+            >
+              <v-icon left>{{ item.icon }}</v-icon>{{ item.text }}
+            </v-btn>
+          </v-col>
+        </v-row>
+        <br>
+        <v-data-table :headers="headers" :items="filteredRecordsScope1"></v-data-table>
       </v-tab-item>
-      <v-tab-item value="two">
-          <v-row>
-            <v-btn-toggle v-model="toggle" color="#2926B4" mandatory>
-              <v-btn value="전력사용"><v-icon left>mdi-factory</v-icon>전력사용</v-btn>
-            </v-btn-toggle>
-          </v-row>
-          <br>
-          <v-data-table :headers="headers" :items="records"></v-data-table>
-        
+      <v-tab-item key="two">
+        <v-row class="mb-4">
+          <v-col
+            v-for="item in scope2Options" 
+            :key="item.value"
+            cols="auto"
+            class="px-2"
+          >
+            <v-btn 
+              :value="item.value"
+              @click="toggle = item.value"
+              :color="toggle === item.value ? '#2926B4' : 'default'"
+              class="mx-2 my-1"
+            >
+              <v-icon left>{{ item.icon }}</v-icon>{{ item.text }}
+            </v-btn>
+          </v-col>
+        </v-row>
+        <br>
+        <v-data-table :headers="headers" :items="filteredRecordsScope2"></v-data-table>
       </v-tab-item>
     </v-tabs-items>
   </v-container>
@@ -42,9 +59,10 @@ import axios from 'axios';
 
 export default {
   data: () => ({
-    tab: 'one', // 기본적으로 첫 번째 탭을 선택하도록 설정
-    toggle: '이동연소', // 기본적으로 첫 번째 버튼을 선택하도록 설정
-    records: [],
+    tab: 'one',
+    toggle: null,
+    recordsScope1: [],
+    recordsScope2: [],
     headers: [
       { text: '번호', value: 'number' },
       { text: '배출원명', value: 'source' },
@@ -62,18 +80,50 @@ export default {
       { text: '11월', value: 'nov' },
       { text: '12월', value: 'dec' },
     ],
+    scope1Options: [
+      { text: '이동연소', value: '이동연소', icon: 'mdi-car' },
+      { text: '고정연소', value: '고정연소', icon: 'mdi-cog' },
+      { text: '공정배출', value: '공정배출', icon: 'mdi-recycle' },
+      { text: '탈루배출', value: '탈루배출', icon: 'mdi-cloud-upload' },
+      { text: '폐기물', value: '폐기물', icon: 'mdi-trash-can' },
+    ],
+    scope2Options: [
+      { text: '전력사용', value: '전력사용', icon: 'mdi-lightning-bolt-circle' },
+    ],
   }),
 
+  computed: {
+    filteredRecordsScope1() {
+      return this.toggle 
+        ? this.recordsScope1.filter(record => record.type === this.toggle)
+        : this.recordsScope1;
+    },
+    filteredRecordsScope2() {
+      return this.recordsScope2;
+    }
+  },
+
   mounted() {
-    this.fetchRecords();
+    this.fetchRecordsScope1();
+    this.fetchRecordsScope2();
   },
 
   methods: {
-    fetchRecords() {
+    fetchRecordsScope1() {
       axios
-        .get('http://localhost:8080/api/records') // 호출 주소
+        .get('http://localhost:8080/api/records/scope1')
         .then(response => {
-          this.records = response.data;
+          this.recordsScope1 = response.data;
+        })
+        .catch(error => {
+          console.error('Error! : ', error);
+        });
+    },
+    fetchRecordsScope2() {
+      axios
+        .get('http://localhost:8080/api/records/scope2')
+        .then(response => {
+          this.recordsScope2 = response.data;
         })
         .catch(error => {
           console.error('Error! : ', error);
@@ -82,3 +132,13 @@ export default {
   },
 };
 </script>
+
+<style>
+.v-btn {
+  margin: 0 8px 8px 0;
+}
+
+.mb-4 {
+  margin-bottom: 16px;
+}
+</style>
