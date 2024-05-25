@@ -71,35 +71,35 @@ export default {
   <style scoped>
 .sign-up {
   width: 100%;
-  max-width: 500px; /* Adjust the form width as necessary */
+  max-width: 500px; 
   background: #fff;
   padding: 20px;
   box-sizing: border-box;
   margin: 40px auto;
-  border-radius: 8px; /* Optional: if you want rounded corners */
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: if you want a shadow */
+  border-radius: 8px; 
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); 
 }
 
 .sign-up p {
-  font-size: 24px; /* Larger font for the title and section headers */
-  color: #333; /* Darker text color for better readability */
-  margin-bottom: 20px; /* Space before the inputs */
+  font-size: 24px; 
+  color: #333; 
+  margin-bottom: 20px; 
 }
 
 .sign-up input[type="text"],
 .sign-up input[type="password"],
 .sign-up input[type="email"],
 .sign-up button {
-  width: calc(100% - 40px); /* Full width minus padding */
+  width: calc(100% - 40px); 
   padding: 15px;
-  margin-bottom: 10px; /* Space between each input/button */
-  border: 1px solid #ccc; /* Border to match the uploaded image */
-  border-radius: 4px; /* Slightly rounded borders for the inputs/buttons */
+  margin-bottom: 10px; 
+  border: 1px solid #ccc; 
+  border-radius: 4px; 
   box-sizing: border-box;
 }
 
 .sign-up button {
-  background-color: #446CB3; /* Assuming a blue color for the button */
+  background-color: #446CB3;
   color: white;
   border: none;
   font-size: 18px;
@@ -115,7 +115,7 @@ export default {
 }
 
 .sign-up router-link {
-  color: #446CB3; /* Link color matching the buttons */
+  color: #446CB3; 
   text-decoration: none;
 }
 
@@ -123,20 +123,20 @@ export default {
   text-decoration: underline;
 }
 
-/* This is to style the button when it's not in focus (like in the image) */
+
 .sign-up button:not(:focus) {
   opacity: 0.7;
 }
 
-/* Adjusts the layout for the manager name and contact fields */
+
 .sign-up .manager-info {
   display: flex;
   justify-content: space-between;
 }
 
 .sign-up .manager-info input {
-  width: 48%; /* Adjust the width of these inputs to fit side by side */
+  width: 48%; 
 }
 
-/* You may need to add more specific styles or adjust these according to the rest of your page's styling */
+
 </style>

@@ -1,5 +1,8 @@
 # frontend
 
+# 백엔드 API 데이터 호출
+script 태그안에 .get()  ()안에 백엔드 api 데이터 주소 값을 넣어주면 데이터 표시 가능.
+
 ## Project setup
 ```
 npm install
@@ -33,6 +36,7 @@ npm install firebase
 axios 현재 버전은 오류 발생
 npm install axios @0.25.0 --save
 axios 0.25.0 버전 사용해야 오류발생이 없음.
+보안 문제 발생시 axios 버전 업데이트 예정.
 
 # 포트 변경
 /config/index.js 에서 dev: { ...port: ... } 에 원하는 구동 port 변경 가능 
@@ -43,6 +47,3 @@ axios 0.25.0 버전 사용해야 오류발생이 없음.
 https://localhost:8070 으로 접속되었을때 주소창에 8070옆에 (로그인으로 가고싶으면) /login 입력해주고 enter시 접속 가능
 이 외 회원가입이나 response도 동일하게 /signup /response 입력해서 접속하면 됨.
 
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
