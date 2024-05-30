@@ -34,9 +34,7 @@
         <h3>월별 배출량</h3>
         <v-card color="white">
           <v-card-text>
-            <v-row>
-              <v-col v-for="(value, month) in monthlyEmissions" :key="month">{{ month }}: {{ value }}</v-col>
-            </v-row>
+            <monthly-emissions-chart :emissionsData="filteredMonthlyEmissions" />
           </v-card-text>
         </v-card>
       </v-col>
@@ -93,9 +91,13 @@
 </template>
 
 <script>
-import axios from 'axios';
+import axios from 'axios'
+import MonthlyEmissionsChart from './MonthlyEmissionsChart.vue'
 
 export default {
+  components: {
+    MonthlyEmissionsChart
+  },
   data() {
     return {
       activeTab: 0,
@@ -122,44 +124,56 @@ export default {
         scope2: 0,
         scope3: 0
       },
-      monthlyEmissions: {
-        Aug: 0,
-        Sep: 0,
-        Oct: 0,
-        Nov: 0,
-        Dec: 0,
-        Jan: 0
+      monthlyEmissions: {}
+    }
+  },
+  computed: {
+    filteredMonthlyEmissions() {
+      const currentDate = new Date()
+      const currentMonth = currentDate.getMonth()
+      const currentYear = currentDate.getFullYear()
+      
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      let result = {}
+      
+      for (let i = 0; i < 6; i++) {
+        const monthIndex = (currentMonth - i + 12) % 12
+        const yearOffset = (currentMonth - i) < 0 ? -1 : 0
+        const monthYear = `${months[monthIndex]} ${currentYear + yearOffset}`
+        result[monthYear] = this.monthlyEmissions[months[monthIndex]] || 0
       }
+      
+      return result
     }
   },
   created() {
-    this.fetchEmissionsData();
-    this.fetchTransactions();
+    this.fetchEmissionsData()
+    this.fetchTransactions()
   },
   methods: {
     fetchEmissionsData() {
       axios.get('http://localhost:3000/api/emissions')
         .then(response => {
-          this.emissions = response.data.emissions;
-          this.reductions = response.data.reductions;
-          this.monthlyEmissions = response.data.monthlyEmissions;
+          this.emissions = response.data.emissions
+          this.reductions = response.data.reductions
+          this.monthlyEmissions = response.data.monthlyEmissions
         })
         .catch(error => {
-          console.error('There was an error fetching emissions data!', error);
-        });
+          console.error('There was an error fetching emissions data!', error)
+        })
     },
     fetchTransactions() {
       axios.get('http://localhost:3000/api/transactions')
         .then(response => {
-          this.transactions = response.data;
+          this.transactions = response.data
         })
         .catch(error => {
-          console.error('There was an error fetching transactions!', error);
-        });
+          console.error('There was an error fetching transactions!', error)
+        })
     },
     download(id) {
       // 다운로드 로직 구현
-      console.log(`Download item with id: ${id}`);
+      console.log(`Download item with id: ${id}`)
     }
   }
 }

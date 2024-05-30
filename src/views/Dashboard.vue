@@ -8,7 +8,7 @@
           </v-list-item-content>
         </v-list-item>
 
-        <v-list-item link :to="{ name: 'Index' }" @click="updateTitle('Dashboard')">
+        <v-list-item link :to="{ name: 'Index' }" @click="updateTitle('Dashboard')" :class="isActive('Index')">
           <v-list-item-icon>
             <v-icon>mdi-home</v-icon>
           </v-list-item-icon>
@@ -17,16 +17,16 @@
           </v-list-item-content>
         </v-list-item>
 
-        <v-list-item link :to="{ name: 'Scope' }" @click="updateTitle('Scope')">
+        <v-list-item link :to="{ name: 'Scope' }" @click="updateTitle('Scope')" :class="isActive('Scope')">
           <v-list-item-icon>
-            <v-icon>mdi-account</v-icon>
+            <v-icon>mdi-finance</v-icon>
           </v-list-item-icon>
           <v-list-item-content>
             <v-list-item-title>Scope</v-list-item-title>
           </v-list-item-content>
         </v-list-item>
 
-        <v-list-item link :to="{ name: 'Solutions' }" @click="updateTitle('ESG Solutions')">
+        <v-list-item link :to="{ name: 'Solutions' }" @click="updateTitle('ESG Solutions')" :class="isActive('Solutions')">
           <v-list-item-icon>
             <v-icon>mdi-account</v-icon>
           </v-list-item-icon>
@@ -35,15 +35,14 @@
           </v-list-item-content>
         </v-list-item>
 
-        <v-list-item link :to="{ name: 'Consulting' }" @click="updateTitle('ESG 컨설팅 및 인증')">
+        <v-list-item link :to="{ name: 'Consulting' }" @click="updateTitle('ESG 컨설팅 및 인증')" :class="isActive('Consulting')">
           <v-list-item-icon>
-            <v-icon>mdi-account</v-icon>
+            <v-icon>mdi-credit-card</v-icon>
           </v-list-item-icon>
           <v-list-item-content>
             <v-list-item-title>ESG 컨설팅 및 인증</v-list-item-title>
           </v-list-item-content>
         </v-list-item>
-        
       </v-list>
     </v-navigation-drawer>
 
@@ -52,13 +51,38 @@
         {{ selectedItemTitle }}
       </v-toolbar-title>
       <v-spacer></v-spacer>
-      <v-btn icon>
+      <v-btn icon aria-label="Settings">
         <v-icon>mdi-cog</v-icon>
       </v-btn>
-      <v-btn icon>
-        <v-icon>mdi-bell</v-icon>
+      <v-menu offset-y>
+        <template v-slot:activator="{ on, attrs }">
+          <v-btn icon v-bind="attrs" v-on="on" aria-label="Notifications">
+            <v-icon>mdi-bell</v-icon>
+            <v-badge v-if="hasUnreadNotifications" content=" " color="red" dot>
+            </v-badge>
+          </v-btn>
+        </template>
+        <v-list>
+          <template v-if="notifications.length">
+            <v-list-item v-for="(notification, index) in notifications" :key="index">
+              <v-list-item-content>
+                <v-list-item-title>{{ notification.title }}</v-list-item-title>
+                <v-list-item-subtitle>{{ notification.message }}</v-list-item-subtitle>
+              </v-list-item-content>
+            </v-list-item>
+          </template>
+          <template v-else>
+            <v-list-item>
+              <v-list-item-content>
+                <v-list-item-title>No Notifications</v-list-item-title>
+              </v-list-item-content>
+            </v-list-item>
+          </template>
+        </v-list>
+      </v-menu>
+      <v-btn text @click="logout" aria-label="Logout">
+        Logout
       </v-btn>
-      <button @click="logout">Logout</button>
     </v-app-bar>
 
     <v-main>
@@ -72,7 +96,13 @@ export default {
   data() {
     return {
       selectedItemTitle: 'Dashboard',
+      notifications: [],
     }
+  },
+  computed: {
+    hasUnreadNotifications() {
+      return this.notifications.some(notification => !notification.read);
+    },
   },
   methods: {
     updateTitle(title) {
@@ -82,7 +112,30 @@ export default {
       localStorage.removeItem('isLoggedIn');
       alert('로그아웃 되었습니다.');
       this.$router.push('/login');
-    }
-  }
+    },
+    isActive(routeName) {
+      return this.$route.name === routeName ? 'active-nav-item' : '';
+    },
+    async fetchNotifications() {
+      try {
+        const response = await fetch('https://api.example.com/notifications'); // 실제 API 엔드포인트로 교체
+        if (!response.ok) {
+          throw new Error('Failed to fetch notifications');
+        }
+        this.notifications = await response.json();
+      } catch (error) {
+        console.error('Error fetching notifications:', error);
+      }
+    },
+  },
+  created() {
+    this.fetchNotifications();
+  },
 }
 </script>
+
+<style scoped>
+.active-nav-item {
+  background-color: #e0e0e0;
+}
+</style>
