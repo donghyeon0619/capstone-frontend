@@ -68,6 +68,7 @@ export default {
       { text: '번호', value: 'number' },
       { text: '배출원명', value: 'source' },
       { text: '연료', value: 'fuel' },
+      { text: '연도', value: 'year'}, 
       { text: '1월', value: 'jan' },
       { text: '2월', value: 'feb' },
       { text: '3월', value: 'mar' },
