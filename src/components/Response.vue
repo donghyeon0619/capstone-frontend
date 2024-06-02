@@ -1,84 +1,84 @@
 <template>
   <div>
-    <button @click="fetchData">
-      Spring Boot 데이터 가져오기
-    </button>
+    <input type="email" v-model="email" placeholder="Enter your email">
+    <input type="password" v-model="password" placeholder="Enter your password">
+    <button @click="login">Login and Fetch Token</button>
+    <p v-if="userToken">Token: {{ userToken }}</p> <!-- 토큰 출력 -->
+    <p v-if="loginError">{{ loginError }}</p>
+
+    <button @click="fetchData">Fetch Data from Spring Boot</button>
     <ul>
-      <li
-        v-for="(item, index) in items"
-        :key="index"
-      >
-        {{ item }}
-      </li>
+      <li v-for="(item, index) in items" :key="index">{{ item }}</li>
     </ul>
-    <button @click="get">
-      데이터 가져오기
-    </button>
+    <button @click="get">Fetch Data from JSONPlaceholder</button>
     <p>{{ data }}</p>
-    <button @click="fetchFirebaseToken">
-      Firebase ID Token 확인
-    </button>
-    <p>{{ userToken }}</p>
   </div>
 </template>
 
 <script>
 import axios from 'axios'
-import firebase from 'firebase'
+import firebase from 'firebase/app'
+import 'firebase/auth'
 
 export default {
   data() {
     return {
+      email: '',
+      password: '',
       items: [],
       data: [],
       id: 1,
       userToken: null,
+      loginError: ''
     };
   },
   methods: {
+    login() {
+      firebase.auth().signInWithEmailAndPassword(this.email, this.password)
+          .then(({ user }) => {
+            user.getIdToken().then(token => {
+              this.userToken = token;
+              console.log('Firebase ID Token:', token);
+            }).catch(error => {
+              this.loginError = 'Error fetching token: ' + error.message;
+            });
+          })
+          .catch(error => {
+            this.loginError = 'Login Failed: ' + error.message;
+            console.error('Login failed:', error);
+          });
+    },
     fetchData() {
-      axios.get('http://localhost:8080/api/items')
-        .then(response => {
-          this.items = response.data;
+      if (this.userToken) {
+        axios.get('http://localhost:8080/api/items', {
+          headers: {
+            'Authorization': `Bearer ${this.userToken}`
+          }
         })
-        .catch(error => {
-          console.error('데이터를 가져오는 중 오류 발생:', error);
-        });
+            .then(response => {
+              this.items = response.data;
+            })
+            .catch(error => {
+              console.error('Error fetching data:', error);
+            });
+      } else {
+        console.error('No token available.');
+      }
     },
     get() {
-      axios
-        .get(`https://jsonplaceholder.typicode.com/todos/${this.id}`)
-        .then((result) => {
-          console.log(result.data);
-          this.data.push(result.data);
-          this.id++;
-        })
-        .catch((error) => {
-          console.log(error);
-        })
-        .finally(() => {
-          console.log("finally");
-        });
-    },
-    fetchFirebaseToken() {
-
-      firebase.auth().signInWithEmailAndPassword('test@test.com', 'testtest')
-        .then(({user}) => {
-          return user.getIdToken();
-        })
-        .then(token => {
-          this.userToken = token;
-          console.log('Firebase ID Token:', token);
-        })
-        .catch(error => {
-          console.error('Firebase 로그인 실패:', error);
-        });
+      axios.get(`https://jsonplaceholder.typicode.com/todos/${this.id}`)
+          .then(result => {
+            this.data.push(result.data);
+            this.id++;
+          })
+          .catch(error => {
+            console.error('Error fetching data:', error);
+          });
     }
   }
 };
 </script>
 
 <style>
-
+/* CSS here */
 </style>
-  

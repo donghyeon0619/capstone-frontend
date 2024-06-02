@@ -3,7 +3,7 @@
     <v-row>
       <v-col>
         <h3>탄소배출 대시보드</h3>
-        <v-card color="gradient" class="mb-4">
+        <v-card color="gradient-card-one" class="mb-4">
           <v-card-text>
             <div>
               <h3>총 배출량(tCO₂e)</h3>
@@ -16,7 +16,7 @@
             </div>
           </v-card-text>
         </v-card>
-        <v-card color="gradient">
+        <v-card color="gradient-card-two">
           <v-card-text>
             <div>
               <h3>총 감축량(tCO₂e)</h3>
@@ -110,8 +110,8 @@ export default {
         { text: '상세 데이터', value: 'actions', sortable: false },
       ],
       transactions: [],
-      emissionSources: [], // 주요 배출원
-      reductionSolutions: [], // 주요 감축 솔루션
+      emissionSources: [],
+      reductionSolutions: [],
       emissions: {
         total: 0,
         scope1: 0,
@@ -149,6 +149,8 @@ export default {
   created() {
     this.fetchEmissionsData()
     this.fetchTransactions()
+    this.fetchEmissionSources()
+    this.fetchReductionSolutions()
   },
   methods: {
     fetchEmissionsData() {
@@ -171,8 +173,25 @@ export default {
           console.error('There was an error fetching transactions!', error)
         })
     },
+    fetchEmissionSources() {
+      axios.get('http://localhost:3000/api/emissionSources')
+        .then(response => {
+          this.emissionSources = response.data
+        })
+        .catch(error => {
+          console.error('There was an error fetching emission sources!', error)
+        })
+    },
+    fetchReductionSolutions() {
+      axios.get('http://localhost:3000/api/reductionSolutions')
+        .then(response => {
+          this.reductionSolutions = response.data
+        })
+        .catch(error => {
+          console.error('There was an error fetching reduction solutions!', error)
+        })
+    },
     download(id) {
-      // 다운로드 로직 구현
       console.log(`Download item with id: ${id}`)
     }
   }
@@ -180,11 +199,14 @@ export default {
 </script>
 
 <style>
-.text--red {
-  color: red;
+.gradient-card-one {
+  background: linear-gradient(90deg, #ee0979, #e100ff, #2d0af0);
+  color: white;
 }
-.text--green {
-  color: green;
+
+.gradient-card-two {
+  background: linear-gradient(90deg, #31e77d, #96c93d, #2d0af0);
+  color: white;
 }
 .mb-4 {
   margin-bottom: 1rem;
