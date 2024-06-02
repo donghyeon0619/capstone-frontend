@@ -21,6 +21,7 @@
               @click="toggle = item.value"
               :color="toggle === item.value ? '#2926B4' : 'default'"
               class="mx-2 my-1"
+              dark
             >
               <v-icon left>{{ item.icon }}</v-icon>{{ item.text }}
             </v-btn>
@@ -41,7 +42,7 @@
               :value="item.value"
               @click="toggle = item.value"
               :color="toggle === item.value ? '#2926B4' : 'default'"
-              class="mx-2 my-1"
+              class="mx-2 my-1" dark
             >
               <v-icon left>{{ item.icon }}</v-icon>{{ item.text }}
             </v-btn>
