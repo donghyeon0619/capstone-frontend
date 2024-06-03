@@ -1,22 +1,24 @@
 <template>
   <div class="sign-up">
-    <p>회원가입</p>
+    <p class="title">회원가입</p>
     <input v-model="email" type="text" placeholder="이메일을 입력하세요."><br>
     <input v-model="password" type="password" placeholder="비밀번호를 입력하세요"><br>
     <input type="password" placeholder="비밀번호를 한 번 더 입력하세요"><br>
-    <p>회사 정보</p>
+    <h3 class="subtitle">회사 정보</h3>
     <input v-model="companyName" type="text" placeholder="회사명을 입력하세요."><br>
-    <input v-model="managerName" type="text" placeholder="담당자 성함">
-    <input v-model="managerContact" type="text" placeholder="담당자연락처"><br>
+    <div class="manager-info">
+      <input v-model="managerName" type="text" placeholder="담당자 성함">
+      <input v-model="managerContact" type="text" placeholder="담당자 연락처">
+    </div>
     <input v-model="department" type="text" placeholder="부서명을 입력해주세요."><br>
     <input v-model="businessField" type="text" placeholder="사업분야"><br>
-    <p>수출기업 여부</p> 
-    <button @click="setExportStatus(true)">
-      수출기업
-    </button>
-    <button @click="setExportStatus(false)">
-      비수출기업
-    </button><br>
+
+    <div class="export-status">
+      <h4 class="subtitle">수출기업 여부</h4>
+      <button @click="setExportStatus(true)">수출기업</button>
+      <button @click="setExportStatus(false)">비수출기업</button>
+    </div>
+    <br>
     <button @click="signUp">
       회원가입
     </button>
@@ -68,38 +70,45 @@ export default {
 }
 </script>
 
-  <style scoped>
+<style scoped>
 .sign-up {
   width: 100%;
-  max-width: 500px; 
+  max-width: 500px;
   background: #fff;
   padding: 20px;
   box-sizing: border-box;
   margin: 40px auto;
-  border-radius: 8px; 
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); 
+  border-radius: 8px;
 }
 
-.sign-up p {
-  font-size: 24px; 
-  color: #333; 
-  margin-bottom: 20px; 
+.sign-up .title {
+  font-size: 24px;
+  color: #2926B4;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.sign-up .subtitle {
+  font-size: 18px;
+  color: #2926B4;
+  margin-bottom: 10px;
 }
 
 .sign-up input[type="text"],
 .sign-up input[type="password"],
 .sign-up input[type="email"],
 .sign-up button {
-  width: calc(100% - 40px); 
+  width: calc(100% - 40px);
   padding: 15px;
-  margin-bottom: 10px; 
-  border: 1px solid #ccc; 
-  border-radius: 4px; 
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
   box-sizing: border-box;
 }
 
 .sign-up button {
-  background-color: #446CB3;
+  background-color: #2926B4;
   color: white;
   border: none;
   font-size: 18px;
@@ -115,7 +124,7 @@ export default {
 }
 
 .sign-up router-link {
-  color: #446CB3; 
+  color: #446CB3;
   text-decoration: none;
 }
 
@@ -123,20 +132,35 @@ export default {
   text-decoration: underline;
 }
 
+.sign-up .manager-info {
+  display: flex;
+  
+  gap: 40px; /* Adjusted gap */
+}
+
+.sign-up .manager-info input {
+  width: calc(50% - 40px); /* Reduced width */
+}
+
+.sign-up .export-status {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.sign-up .export-status h4 {
+  margin: 0;
+  margin-right: 10px;
+}
+
+.sign-up .export-status button {
+  padding: 10px 20px;
+  margin-right: 10px;
+  font-size: 14px;
+  width: auto;
+}
 
 .sign-up button:not(:focus) {
   opacity: 0.7;
 }
-
-
-.sign-up .manager-info {
-  display: flex;
-  justify-content: space-between;
-}
-
-.sign-up .manager-info input {
-  width: 48%; 
-}
-
-
 </style>
