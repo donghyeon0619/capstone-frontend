@@ -147,10 +147,10 @@ export default {
     }
   },
   created() {
-    this.fetchEmissionsData()
-    this.fetchTransactions()
-    this.fetchEmissionSources()
-    this.fetchReductionSolutions()
+    this.fetchEmissionsData() //월별 배출량
+    this.fetchTransactions()  //All transactions
+    this.fetchEmissionSources() //주요 배출원
+    this.fetchReductionSolutions()  //주요 감축 솔루션
   },
   methods: {
     fetchEmissionsData() {

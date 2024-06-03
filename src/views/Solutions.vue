@@ -11,7 +11,7 @@
               <v-img :src="item.image" max-width="75" max-height="75"></v-img>
             </template>
             <template v-slot:footer>
-              <td colspan="2">총계</td>
+              <td colspan="2">합계</td>
               <td>{{ totalPaidParticipation }}</td>
               <td>{{ totalPaidNetZero }}</td>
               <td></td>
@@ -33,7 +33,7 @@
               <v-img :src="item.image" max-width="75" max-height="75"></v-img>
             </template>
             <template v-slot:footer>
-              <td colspan="2">총계</td>
+              <td colspan="2">합계</td>
               <td>{{ totalUnpaidParticipation }}</td>
               <td>{{ totalUnpaidNetZero }}</td>
               <td></td>
