@@ -3,7 +3,7 @@
     <p class="title">회원가입</p>
     <input v-model="email" type="text" placeholder="이메일을 입력하세요."><br>
     <input v-model="password" type="password" placeholder="비밀번호를 입력하세요"><br>
-    <input type="password" placeholder="비밀번호를 한 번 더 입력하세요"><br>
+    <input v-model="confirmPassword" type="password" placeholder="비밀번호를 한 번 더 입력하세요"><br>
     <h3 class="subtitle">회사 정보</h3>
     <input v-model="companyName" type="text" placeholder="회사명을 입력하세요."><br>
     <div class="manager-info">
@@ -27,7 +27,7 @@
 </template>
 
 <script>
-import firebase from 'firebase'
+import axios from 'axios';
 
 export default {
   name: 'SignUp',
@@ -35,6 +35,7 @@ export default {
     return {
       email: '',
       password: '',
+      confirmPassword: '',
       companyName: '',
       managerName: '',
       managerContact: '',
@@ -48,23 +49,28 @@ export default {
       this.isExporter = status;
     },
     signUp() {
-      firebase.auth().createUserWithEmailAndPassword(this.email, this.password)
-        .then((userCredential) => {
-          // 회원가입 성공 후 추가 정보를 데이터베이스에 저장
-          const userId = userCredential.user.uid;
-          firebase.database().ref('users/' + userId).set({
-            companyName: this.companyName,
-            managerName: this.managerName,
-            managerContact: this.managerContact,
-            department: this.department,
-            businessField: this.businessField,
-            isExporter: this.isExporter
-          });
-          alert('회원가입 완료!');
-        })
-        .catch((error) => {
-          alert('에러: ' + error.message);
-        });
+      if (this.password !== this.confirmPassword) {
+        alert('비밀번호가 일치하지 않습니다.');
+        return;
+      }
+      //백엔드 DB에 회원정보 저장
+      axios.post('https://localhost:3000/user/signup', {
+        email: this.email,
+        password: this.password,
+        companyName: this.companyName,
+        managerName: this.managerName,
+        managerContact: this.managerContact,
+        department: this.department,
+        businessField: this.businessField,
+        isExporter: this.isExporter
+      })
+      .then((response) => {
+        alert('회원가입 완료!');
+        this.$router.push('/login');
+      })
+      .catch((error) => {
+        alert('에러: ' + error.message);
+      });
     }
   }
 }
