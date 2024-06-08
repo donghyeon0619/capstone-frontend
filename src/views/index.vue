@@ -200,12 +200,12 @@ export default {
 
 <style>
 .gradient-card-one {
-  background: linear-gradient(90deg, #ee0979, #e100ff, #2d0af0);
+  background: linear-gradient(125deg, #ee0979, #e100ff, #2d0af0);
   color: white;
 }
 
 .gradient-card-two {
-  background: linear-gradient(90deg, #31e77d, #96c93d, #2d0af0);
+  background: linear-gradient(125deg, #31e77d, #96c93d, #2d0af0);
   color: white;
 }
 .mb-4 {

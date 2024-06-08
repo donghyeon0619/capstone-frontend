@@ -51,9 +51,6 @@
         {{ selectedItemTitle }}
       </v-toolbar-title>
       <v-spacer></v-spacer>
-      <v-btn icon aria-label="Settings">
-        <v-icon>mdi-cog</v-icon>
-      </v-btn>
       <v-menu offset-y>
         <template v-slot:activator="{ on, attrs }">
           <v-btn icon v-bind="attrs" v-on="on" aria-label="Notifications">
