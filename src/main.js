@@ -1,12 +1,11 @@
 import Vue from 'vue'
 import App from './App'
 import router from './router'
-import firebase from 'firebase'
+import firebase from 'firebase/app'
 import vuetify from './plugins/vuetify'
 
-
-
 Vue.config.productionTip = false
+
 
 var firebaseConfig = {
   apiKey: process.env.VUE_APP_FIREBASE_API_KEY,
@@ -15,17 +14,10 @@ var firebaseConfig = {
   storageBucket: process.env.VUE_APP_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: process.env.VUE_APP_FIREBASE_MESSAGING_SENDER_ID,
   appId: process.env.VUE_APP_FIREBASE_APP_ID
-}
+};
 
-firebase.initializeApp(firebaseConfig);
-
-
-
-/* import axios from 'axios'
-axios.defaults.baseURL = 'http://localhost.:8080'
-const app = createApp(App);
-app.config.globalProperties.axios = axios
-app.use(router).mount('#app') */
+// Firebase 초기화
+firebase.initializeApp(firebaseConfig)
 
 /* eslint-disable no-new */
 new Vue({
