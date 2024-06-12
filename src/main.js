@@ -9,12 +9,12 @@ import vuetify from './plugins/vuetify'
 Vue.config.productionTip = false
 
 var firebaseConfig = {
-  apiKey: "AIzaSyDccf-57FymCHOJUjCr0hwzJUkatdOH1tc",
-  authDomain: "syu2024-capstone.firebaseapp.com",
-  projectId: "syu2024-capstone",
-  storageBucket: "syu2024-capstone.appspot.com",
-  messagingSenderId: "403723309000",
-  appId: "1:403723309000:web:da83c38f3ab4a872bcbafd"
+  apiKey: process.env.VUE_APP_FIREBASE_API_KEY,
+  authDomain: process.env.VUE_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.VUE_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.VUE_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.VUE_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.VUE_APP_FIREBASE_APP_ID
 }
 
 firebase.initializeApp(firebaseConfig);
