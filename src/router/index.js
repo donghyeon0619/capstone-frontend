@@ -3,7 +3,7 @@ import Router from 'vue-router'
 
 import Login from '@/components/Login'
 import SignUp from '@/components/SignUp'
-import Response from '@/components/Response.vue'
+
 import Dashboard from '@/views/Dashboard.vue'
 import Index from '@/views/index.vue'
 import Scope from '@/views/Scope'
@@ -36,11 +36,6 @@ export default new Router({
       path: '/signup',
       name: 'SignUp',
       component: SignUp
-    },
-    {
-      path: '/response',
-      name: 'Response',
-      component: Response
     },
     {
       path: '/',
