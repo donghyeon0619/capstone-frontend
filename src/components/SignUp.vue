@@ -28,6 +28,7 @@
 
 <script>
 import axios from 'axios';
+import firebase from 'firebase';
 
 export default {
   name: 'SignUp',
@@ -48,32 +49,44 @@ export default {
     setExportStatus(status) {
       this.isExporter = status;
     },
-    signUp() {
+    async signUp() {
       if (this.password !== this.confirmPassword) {
         alert('비밀번호가 일치하지 않습니다.');
         return;
       }
-      //백엔드 DB에 회원정보 저장
-      axios.post('https://localhost:3000/user/signup', {
-        email: this.email,
-        password: this.password,
-        companyName: this.companyName,
-        managerName: this.managerName,
-        managerContact: this.managerContact,
-        department: this.department,
-        businessField: this.businessField,
-        isExporter: this.isExporter
-      })
-      .then((response) => {
-        alert('회원가입 완료!');
-        this.$router.push('/login');
-      })
-      .catch((error) => {
+      try {
+        const userCredential = await firebase.auth().createUserWithEmailAndPassword(this.email, this.password);
+        const token = await userCredential.user.getIdToken();
+
+        const userInfo = {
+          companyName: this.companyName,
+          managerName: this.managerName,
+          managerPhone: this.managerContact,
+          department: this.department,
+          subjects: [this.businessField],
+          isExport: this.isExporter ? 1 : 0
+        };
+
+        const response = await axios.post('http://localhost:8080/api/user/signUp', userInfo, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        if (response.data.returnCode === '200') {
+          alert('회원가입 완료!');
+          await this.$router.push('/login'); // 회원가입 완료 후 /login으로 리다이렉션
+        } else {
+          alert('회원가입 실패: ' + response.data.returnCode);
+        }
+      } catch (error) {
         alert('에러: ' + error.message);
-      });
+      }
     }
   }
 }
+
 </script>
 
 <style scoped>
