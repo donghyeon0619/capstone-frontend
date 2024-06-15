@@ -113,9 +113,9 @@ export default {
   methods: {
     fetchRecordsScope1() {
       axios
-        .get('http://localhost:8080/api/records/scope1')
+        .get('http://localhost:8080/api/scope1/records')
         .then(response => {
-          this.recordsScope1 = response.data;
+          this.recordsScope1 = response.data.data;
         })
         .catch(error => {
           console.error('Error! : ', error);
@@ -123,9 +123,9 @@ export default {
     },
     fetchRecordsScope2() {
       axios
-        .get('http://localhost:8080/api/records/scope2')
+        .get('http://localhost:8080/api/scope2/records')
         .then(response => {
-          this.recordsScope2 = response.data;
+          this.recordsScope2 = response.data.data;
         })
         .catch(error => {
           console.error('Error! : ', error);

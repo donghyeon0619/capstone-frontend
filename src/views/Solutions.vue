@@ -81,12 +81,12 @@ export default {
   mounted() {
     // paid 데이터를 백엔드에서 가져옴
     this.$http.get('/api/data/paid').then(response => {
-      this.paidItems = JSON.parse(JSON.stringify(response.data));
+      this.paidItems = JSON.parse(JSON.stringify(response.data.data));
     });
 
     // unpaid 데이터를 백엔드에서 가져옴
     this.$http.get('/api/data/unpaid').then(response => {
-      this.unpaidItems = JSON.parse(JSON.stringify(response.data));
+      this.unpaidItems = JSON.parse(JSON.stringify(response.data.data));
     });
   },
 };

@@ -65,8 +65,8 @@ export default {
     methods: {
         async fetchConsultants() {
             try {
-                const response = await axios.get(''); // api(엔드포인트) 데이터 주소에 맞게 주소값 입력 *데이터 호출 부분*
-                this.sections = response.data;
+                const response = await axios.get('https://localhost:8080/api/consulting'); // api(엔드포인트) 데이터 주소에 맞게 주소값 입력 *데이터 호출 부분*
+                this.sections = response.data.data;
             } catch (error) {
                 console.error("Error:", error);
             }

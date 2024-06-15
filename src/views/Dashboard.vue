@@ -115,7 +115,7 @@ export default {
     },
     async fetchNotifications() {
       try {
-        const response = await fetch('https://api.example.com/notifications'); // 실제 API 엔드포인트로 교체
+        const response = await fetch('https://localhost:8080/api/notifications'); // 실제 API 엔드포인트로 교체
         if (!response.ok) {
           throw new Error('Failed to fetch notifications');
         }

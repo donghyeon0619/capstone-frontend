@@ -6,7 +6,7 @@ module.exports = {
   lintOnSave: false,
   outputDir: "../src/main/resources/static",
   indexPath: "../templates/index.html",
-
+  publicPath: process.env.NODE_ENV === 'porduction' ?  '/esgsolutions/' : '/',
   devServer: {
     port: 8070, //프론트 포트 package.json도 수정
     proxy: {

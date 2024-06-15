@@ -154,38 +154,38 @@ export default {
   },
   methods: {
     fetchEmissionsData() {
-      axios.get('http://localhost:3000/api/emissions')
+      axios.get('http://localhost:8080/api/emissions')
         .then(response => {
-          this.emissions = response.data.emissions
-          this.reductions = response.data.reductions
-          this.monthlyEmissions = response.data.monthlyEmissions
+          this.emissions = response.data.data.emissions
+          this.reductions = response.data.data.reductions
+          this.monthlyEmissions = response.data.data.monthlyEmissions
         })
         .catch(error => {
           console.error('There was an error fetching emissions data!', error)
         })
     },
     fetchTransactions() {
-      axios.get('http://localhost:3000/api/transactions')
+      axios.get('http://localhost:8080/api/transactions')
         .then(response => {
-          this.transactions = response.data
+          this.transactions = response.data.data
         })
         .catch(error => {
           console.error('There was an error fetching transactions!', error)
         })
     },
     fetchEmissionSources() {
-      axios.get('http://localhost:3000/api/emissionSources')
+      axios.get('http://localhost:8080/api/emissionSources')
         .then(response => {
-          this.emissionSources = response.data
+          this.emissionSources = response.data.data
         })
         .catch(error => {
           console.error('There was an error fetching emission sources!', error)
         })
     },
     fetchReductionSolutions() {
-      axios.get('http://localhost:3000/api/reductionSolutions')
+      axios.get('http://localhost:8080/api/reductionSolutions')
         .then(response => {
-          this.reductionSolutions = response.data
+          this.reductionSolutions = response.data.data
         })
         .catch(error => {
           console.error('There was an error fetching reduction solutions!', error)

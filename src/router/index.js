@@ -3,7 +3,6 @@ import Router from 'vue-router'
 
 import Login from '@/components/Login'
 import SignUp from '@/components/SignUp'
-
 import Dashboard from '@/views/Dashboard.vue'
 import Index from '@/views/index.vue'
 import Scope from '@/views/Scope'
