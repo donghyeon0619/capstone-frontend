@@ -4,9 +4,10 @@ const { defineConfig } = require('@vue/cli-service')
 // })
 module.exports = {
   lintOnSave: false,
-  outputDir: "../src/main/resources/static",
-  indexPath: "../templates/index.html",
-  publicPath:  '/esgsolutions',
+  outputDir: "../../../itj/capstone_2024_be/src/main/resources/static",
+  indexPath: "../../../itj/capstone_2024_be/src/main/resources/static/index.html",
+
+  publicPath: process.env.NODE_ENV === 'porduction' ?  '/esgsolutions/' : '/',
   devServer: {
     port: 8070, //프론트 포트 package.json도 수정
     proxy: {
