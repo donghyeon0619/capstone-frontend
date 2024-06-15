@@ -40,6 +40,7 @@ export default {
     data() {
         return {
             search: '',
+            accessToken: null, 
             sections: []    //axios get()으로 가져온 데이터를 sections: []에 저장하여 UI에서 데이터 표시
         };
     },
@@ -61,16 +62,21 @@ export default {
     },
     mounted() {
         this.fetchConsultants();
+        this.accessToken = localStorage.getItem('token');
     },
     methods: {
         async fetchConsultants() {
-            try {
-                const response = await axios.get('https://localhost:8080/api/consulting'); // api(엔드포인트) 데이터 주소에 맞게 주소값 입력 *데이터 호출 부분*
-                this.sections = response.data.data;
-            } catch (error) {
-                console.error("Error:", error);
-            }
-        },
+         try {
+            const response = await axios.get('https://localhost:8080/api/consulting', {
+            headers: {
+                Authorization: `Bearer ${this.accessToken}`
+                }
+    });
+    this.sections = response.data.data;
+  } catch (error) {
+    console.error("Error:", error);
+  }
+},
         viewDetails(consultant) {
             // 상세보기 버튼 클릭 시 동작
             console.log(consultant);

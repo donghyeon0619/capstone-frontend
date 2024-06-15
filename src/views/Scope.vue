@@ -62,6 +62,7 @@ export default {
   data: () => ({
     tab: 'one',
     toggle: null,
+    accesstoken:null,
     recordsScope1: [],
     recordsScope2: [],
     headers: [
@@ -125,30 +126,36 @@ export default {
   },
 
   mounted() {
+    this.accessToken = localStorage.getItem('token');
     this.fetchRecordsScope1();
     this.fetchRecordsScope2();
   },
 
   methods: {
-    fetchRecordsScope1() {
-      axios
-        .get('http://localhost:8080/api/scope1/records')
-        .then(response => {
-          this.recordsScope1 = response.data.data;
-        })
-        .catch(error => {
-          console.error('Error! : ', error);
+    async fetchRecordsScope1() {
+      try {
+        const response = await axios.get('http://localhost:8080/api/scope1/records', {
+          headers: {
+            Authorization: `Bearer ${this.accessToken}`
+          }
         });
+        this.recordsScope1 = response.data.data;
+      } catch (error) {
+        console.error('Error fetching Scope1 records:', error);
+      }
     },
-    fetchRecordsScope2() {
-      axios
-        .get('http://localhost:8080/api/scope2/records')
-        .then(response => {
-          this.recordsScope2 = response.data.data;
-        })
-        .catch(error => {
-          console.error('Error! : ', error);
+    async fetchRecordsScope2() {
+      try {
+        const response = await axios.get('http://localhost:8080/api/scope2/records', {
+          headers: {
+            Authorization: `Bearer ${this.accessToken}`
+          }
         });
+        console.log("scope2:", response.data.data);
+        this.recordsScope2 = response.data.data;
+      } catch (error) {
+        console.error('Error fetching Scope2 records:', error);
+      }
     },
   },
 };

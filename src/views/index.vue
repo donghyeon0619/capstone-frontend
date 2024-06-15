@@ -101,6 +101,7 @@ export default {
   data() {
     return {
       activeTab: 0,
+      accessToken: null, // 토큰을 저장할 변수 추가
       headers: [
         { text: 'Description', value: 'description' },
         { text: 'Transaction ID', value: 'transaction_id' },
@@ -147,6 +148,7 @@ export default {
     }
   },
   created() {
+    this.accessToken = localStorage.getItem('token'); // 토큰을 로컬 스토리지에서 가져옴
     this.fetchEmissionsData() //월별 배출량
     this.fetchTransactions()  //All transactions
     this.fetchEmissionSources() //주요 배출원
@@ -154,7 +156,11 @@ export default {
   },
   methods: {
     fetchEmissionsData() {
-      axios.get('http://localhost:8080/api/emissions')
+      axios.get('http://localhost:8080/api/emissions', {
+        headers: {
+          Authorization: `Bearer ${this.accessToken}`
+        }
+      })
         .then(response => {
           this.emissions = response.data.data.emissions
           this.reductions = response.data.data.reductions
@@ -165,7 +171,11 @@ export default {
         })
     },
     fetchTransactions() {
-      axios.get('http://localhost:8080/api/transactions')
+      axios.get('http://localhost:8080/api/transactions', {
+        headers: {
+          Authorization: `Bearer ${this.accessToken}`
+        }
+      })
         .then(response => {
           this.transactions = response.data.data
         })
@@ -174,7 +184,11 @@ export default {
         })
     },
     fetchEmissionSources() {
-      axios.get('http://localhost:8080/api/emissionSources')
+      axios.get('http://localhost:8080/api/emissionSources', {
+        headers: {
+          Authorization: `Bearer ${this.accessToken}`
+        }
+      })
         .then(response => {
           this.emissionSources = response.data.data
         })
@@ -183,7 +197,11 @@ export default {
         })
     },
     fetchReductionSolutions() {
-      axios.get('http://localhost:8080/api/reductionSolutions')
+      axios.get('http://localhost:8080/api/reductionSolutions', {
+        headers: {
+          Authorization: `Bearer ${this.accessToken}`
+        }
+      })
         .then(response => {
           this.reductionSolutions = response.data.data
         })
@@ -197,6 +215,7 @@ export default {
   }
 }
 </script>
+
 
 <style>
 .gradient-card-one {

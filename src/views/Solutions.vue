@@ -53,6 +53,7 @@
 export default {
   data() {
     return {
+      accessToken: null, // Access token variable
       headers: [
         { text: 'Image', value: 'image' },
         { text: 'Access Code', value: 'accessCode' },
@@ -79,18 +80,33 @@ export default {
     },
   },
   mounted() {
-    // paid 데이터를 백엔드에서 가져옴
-    this.$http.get('/api/data/paid').then(response => {
-      this.paidItems = JSON.parse(JSON.stringify(response.data.data));
+    this.accessToken = localStorage.getItem('token'); // Retrieve token from localStorage
+
+    // Fetch paid data with authorization header
+    this.$http.get('/api/data/paid', {
+      headers: {
+        Authorization: `Bearer ${this.accessToken}`
+      }
+    }).then(response => {
+      this.paidItems = response.data.data;
+    }).catch(error => {
+      console.error('Error fetching paid data:', error);
     });
 
-    // unpaid 데이터를 백엔드에서 가져옴
-    this.$http.get('/api/data/unpaid').then(response => {
-      this.unpaidItems = JSON.parse(JSON.stringify(response.data.data));
+    // Fetch unpaid data with authorization header
+    this.$http.get('/api/data/unpaid', {
+      headers: {
+        Authorization: `Bearer ${this.accessToken}`
+      }
+    }).then(response => {
+      this.unpaidItems = response.data.data;
+    }).catch(error => {
+      console.error('Error fetching unpaid data:', error);
     });
   },
 };
 </script>
+
 
 <style scoped>
 .elevation-1 {
