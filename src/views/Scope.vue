@@ -49,7 +49,7 @@
           </v-col>
         </v-row>
         <br>
-        <v-data-table :headers="headers" :items="filteredRecordsScope2"></v-data-table>
+        <v-data-table :headers="headers2" :items="filteredRecordsScope2"></v-data-table>
       </v-tab-item>
     </v-tabs-items>
   </v-container>
@@ -68,6 +68,25 @@ export default {
       { text: '번호', value: 'number' },
       { text: '배출원명', value: 'source' },
       { text: '연료', value: 'fuel' },
+      { text: '연도', value: 'year'}, 
+      { text: '1월', value: 'jan' },
+      { text: '2월', value: 'feb' },
+      { text: '3월', value: 'mar' },
+      { text: '4월', value: 'apr' },
+      { text: '5월', value: 'may' },
+      { text: '6월', value: 'jun' },
+      { text: '7월', value: 'jul' },
+      { text: '8월', value: 'aug' },
+      { text: '9월', value: 'sep' },
+      { text: '10월', value: 'oct' },
+      { text: '11월', value: 'nov' },
+      { text: '12월', value: 'dec' },
+    ],
+    headers2: [
+      { text: '번호', value: 'number' },
+      { text: '배출원명', value: 'source' },
+      { text: '요금제', value: 'fuel' },
+      { text: '계약전력', value: 'contracted_power' },
       { text: '연도', value: 'year'}, 
       { text: '1월', value: 'jan' },
       { text: '2월', value: 'feb' },

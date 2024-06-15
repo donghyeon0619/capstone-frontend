@@ -34,9 +34,7 @@
 </template>
 
 <script>
-import firebase from 'firebase/app';
-import 'firebase/auth';
-import axios from 'axios'; // axios를 임포트합니다.
+import firebase from 'firebase';
 
 export default {
   name: 'Login',
@@ -47,27 +45,18 @@ export default {
     };
   },
   methods: {
-    async login() {
-      try {
-        // Firebase로부터 사용자 인증
-        const userCredential = await firebase.auth().signInWithEmailAndPassword(this.email, this.password);
-        const token = await userCredential.user.getIdToken(); // ID 토큰을 가져옵니다.
-
-        // 백엔드로 ID 토큰 전송 및 검증 요청
-        const response = await axios.post('https://localhost:8080/api/verifyToken', {
-          idToken: token
-        });
-
-        if (response.data.success) {
+    login() {
+      firebase
+        .auth()
+        .signInWithEmailAndPassword(this.email, this.password)
+        .then(() => {
           alert('로그인 완료!');
           localStorage.setItem('isLoggedIn', 'true');
           this.$router.push('/');
-        } else {
-          throw new Error('인증에 실패했습니다.');
-        }
-      } catch (err) {
-        alert('로그인 실패: ' + err.message);
-      }
+        })
+        .catch((err) => {
+          alert('에러 : ' + err.message);
+        });
     },
   },
 };
