@@ -6,7 +6,7 @@
           <span>Paid</span>
         </v-expansion-panel-header>
         <v-expansion-panel-content>
-          <v-data-table :headers="headers" :items="paidItems" class="elevation-1">
+          <v-data-table :headers="headers" :items="formattedPaidItems" class="elevation-1">
             <template v-slot:item.image="{ item }">
               <v-img :src="item.image" max-width="75" max-height="75"></v-img>
             </template>
@@ -29,7 +29,7 @@
           <span>Unpaid</span>
         </v-expansion-panel-header>
         <v-expansion-panel-content>
-          <v-data-table :headers="headers" :items="unpaidItems" class="elevation-1">
+          <v-data-table :headers="headers" :items="formattedUnpaidItems" class="elevation-1">
             <template v-slot:item.image="{ item }">
               <v-img :src="item.image" max-width="75" max-height="75"></v-img>
             </template>
@@ -58,31 +58,51 @@ export default {
     return {
       headers: [
         { text: 'Image', value: 'image' },
-        { text: 'Access Code', value: 'accessCode' },
-        { text: '참여자 수', value: 'participation' },
+        { text: '회사명', value: 'companyName' },
+        { text: '참여자 수', value: 'memberNum' },
         { text: 'NET-ZERO Point', value: 'netZeroPoint' },
-        { text: '운영기간', value: 'operationPeriod' },
+        { text: '운영기간', value: 'period' },
       ],
       paidItems: [],
       unpaidItems: [],
     };
   },
   computed: {
+    formattedPaidItems() {
+      return this.paidItems.map(item => ({
+        ...item,
+        image: item.company.image,
+        companyName: item.company.companyName,
+        memberNum: item.company.memberNum,
+        netZeroPoint: item.company.netZeroPoint,
+        period: item.company.period
+      }));
+    },
+    formattedUnpaidItems() {
+      return this.unpaidItems.map(item => ({
+        ...item,
+        image: item.company.image,
+        companyName: item.company.companyName,
+        memberNum: item.company.memberNum,
+        netZeroPoint: item.company.netZeroPoint,
+        period: item.company.period
+      }));
+    },
     totalPaidParticipation() {
-      return this.paidItems.reduce((sum, item) => sum + item.participation, 0);
+      return this.formattedPaidItems.reduce((sum, item) => sum + item.memberNum, 0);
     },
     totalPaidNetZero() {
-      return this.paidItems.reduce((sum, item) => sum + item.netZeroPoint, 0);
+      return this.formattedPaidItems.reduce((sum, item) => sum + item.netZeroPoint, 0);
     },
     totalUnpaidParticipation() {
-      return this.unpaidItems.reduce((sum, item) => sum + item.participation, 0);
+      return this.formattedUnpaidItems.reduce((sum, item) => sum + item.memberNum, 0);
     },
     totalUnpaidNetZero() {
-      return this.unpaidItems.reduce((sum, item) => sum + item.netZeroPoint, 0);
+      return this.formattedUnpaidItems.reduce((sum, item) => sum + item.netZeroPoint, 0);
     },
   },
   mounted() {
-    this.fetchData();
+    this.checkUserAndFetchData();
   },
   methods: {
     async getToken() {
@@ -93,6 +113,7 @@ export default {
           return token;
         } else {
           console.error('User not authenticated');
+          this.$router.push('/login'); // 로그인 페이지로 리디렉션
           return null;
         }
       } catch (error) {
@@ -100,37 +121,41 @@ export default {
         return null;
       }
     },
-    async fetchData() {
-      const token = await this.getToken();
-      if (!token) return;
-
-      this.fetchPaidItems(token);
-      this.fetchUnpaidItems(token);
+    async fetchData(token) {
+      try {
+        const [paidResponse, unpaidResponse] = await Promise.all([
+          axios.get('/api/solution/paid/1', {  // 수정된 경로
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }),
+          axios.get('/api/solution/paid/0', {  // 수정된 경로
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          })
+        ]);
+        console.log(paidResponse.data, 111);
+        console.log(unpaidResponse.data, 222);
+        this.paidItems = paidResponse.data;
+        this.unpaidItems = unpaidResponse.data;
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
     },
-    fetchPaidItems(token) {
-      axios.get('/api/data/paid', {
-        headers: {
-          Authorization: `Bearer ${token}`
+    checkUserAndFetchData() {
+      firebase.auth().onAuthStateChanged((user) => {
+        if (user) {
+          user.getIdToken(true).then((token) => {
+            this.fetchData(token);
+          }).catch((error) => {
+            console.error('Error fetching token:', error);
+            this.$router.push('/login'); // 로그인 페이지로 리디렉션
+          });
+        } else {
+          console.error('No user signed in');
+          this.$router.push('/login'); // 로그인 페이지로 리디렉션
         }
-      })
-      .then(response => {
-        this.paidItems = response.data.data;
-      })
-      .catch(error => {
-        console.error('Error fetching paid data:', error);
-      });
-    },
-    fetchUnpaidItems(token) {
-      axios.get('/api/data/unpaid', {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      })
-      .then(response => {
-        this.unpaidItems = response.data.data;
-      })
-      .catch(error => {
-        console.error('Error fetching unpaid data:', error);
       });
     }
   }

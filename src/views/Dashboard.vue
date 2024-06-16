@@ -113,20 +113,7 @@ export default {
     isActive(routeName) {
       return this.$route.name === routeName ? 'active-nav-item' : '';
     },
-    async fetchNotifications() {
-      try {
-        const response = await fetch('https://localhost:8080/api/notifications'); // 실제 API 엔드포인트로 교체
-        if (!response.ok) {
-          throw new Error('Failed to fetch notifications');
-        }
-        this.notifications = await response.json();
-      } catch (error) {
-        console.error('Error fetching notifications:', error);
-      }
-    },
-  },
-  created() {
-    this.fetchNotifications();
+
   },
 }
 </script>

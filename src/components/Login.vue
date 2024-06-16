@@ -34,7 +34,8 @@
 </template>
 
 <script>
-import firebase from 'firebase';
+import firebase from 'firebase/app';
+import 'firebase/auth';
 
 export default {
   name: 'Login',
@@ -46,21 +47,36 @@ export default {
   },
   methods: {
     login() {
-      firebase
-        .auth()
-        .signInWithEmailAndPassword(this.email, this.password)
-        .then(() => {
-          alert('로그인 완료!');
-          localStorage.setItem('isLoggedIn', 'true');
-          this.$router.push('/');
+      firebase.auth().signInWithEmailAndPassword(this.email, this.password)
+        .then((userCredential) => {
+          userCredential.user.getIdToken().then((token) => {
+            console.log('Firebase ID Token:', token); // 콘솔에 토큰 출력
+            alert('로그인 완료!');
+            localStorage.setItem('isLoggedIn', 'true');
+            this.$router.push('/'); // 대시보드나 홈 페이지로 리디렉션
+          });
         })
         .catch((err) => {
           alert('에러 : ' + err.message);
         });
     },
+    checkUserStatus() {
+      firebase.auth().onAuthStateChanged((user) => {
+        if (user) {
+          console.log('User is signed in:', user);
+          // 이미 로그인된 사용자의 상태를 처리
+        } else {
+          console.log('No user is signed in');
+        }
+      });
+    }
   },
+  created() {
+    this.checkUserStatus();
+  }
 };
 </script>
+
 
 <style scoped>
 .left-section {
