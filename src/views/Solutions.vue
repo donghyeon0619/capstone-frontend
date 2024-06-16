@@ -23,7 +23,6 @@
       </v-expansion-panel>
     </v-expansion-panels>
     <br>
-
     <v-expansion-panels>
       <v-expansion-panel>
         <v-expansion-panel-header>
@@ -50,10 +49,13 @@
 </template>
 
 <script>
+import axios from 'axios';
+import firebase from 'firebase/app';
+import 'firebase/auth';
+
 export default {
   data() {
     return {
-      accessToken: null, // Access token variable
       headers: [
         { text: 'Image', value: 'image' },
         { text: 'Access Code', value: 'accessCode' },
@@ -80,33 +82,60 @@ export default {
     },
   },
   mounted() {
-    this.accessToken = localStorage.getItem('token'); // Retrieve token from localStorage
-
-    // Fetch paid data with authorization header
-    this.$http.get('/api/data/paid', {
-      headers: {
-        Authorization: `Bearer ${this.accessToken}`
-      }
-    }).then(response => {
-      this.paidItems = response.data.data;
-    }).catch(error => {
-      console.error('Error fetching paid data:', error);
-    });
-
-    // Fetch unpaid data with authorization header
-    this.$http.get('/api/data/unpaid', {
-      headers: {
-        Authorization: `Bearer ${this.accessToken}`
-      }
-    }).then(response => {
-      this.unpaidItems = response.data.data;
-    }).catch(error => {
-      console.error('Error fetching unpaid data:', error);
-    });
+    this.fetchData();
   },
+  methods: {
+    async getToken() {
+      try {
+        const user = firebase.auth().currentUser;
+        if (user) {
+          const token = await user.getIdToken(true);
+          return token;
+        } else {
+          console.error('User not authenticated');
+          return null;
+        }
+      } catch (error) {
+        console.error('Error fetching token:', error);
+        return null;
+      }
+    },
+    async fetchData() {
+      const token = await this.getToken();
+      if (!token) return;
+
+      this.fetchPaidItems(token);
+      this.fetchUnpaidItems(token);
+    },
+    fetchPaidItems(token) {
+      axios.get('/api/data/paid', {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+      .then(response => {
+        this.paidItems = response.data.data;
+      })
+      .catch(error => {
+        console.error('Error fetching paid data:', error);
+      });
+    },
+    fetchUnpaidItems(token) {
+      axios.get('/api/data/unpaid', {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+      .then(response => {
+        this.unpaidItems = response.data.data;
+      })
+      .catch(error => {
+        console.error('Error fetching unpaid data:', error);
+      });
+    }
+  }
 };
 </script>
-
 
 <style scoped>
 .elevation-1 {

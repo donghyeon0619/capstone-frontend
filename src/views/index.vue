@@ -91,8 +91,10 @@
 </template>
 
 <script>
-import axios from 'axios'
-import MonthlyEmissionsChart from './MonthlyEmissionsChart.vue'
+import axios from 'axios';
+import firebase from 'firebase/app';
+import 'firebase/auth';
+import MonthlyEmissionsChart from './MonthlyEmissionsChart.vue';
 
 export default {
   components: {
@@ -101,7 +103,7 @@ export default {
   data() {
     return {
       activeTab: 0,
-      accessToken: null, // 토큰을 저장할 변수 추가
+      accessToken: null,
       headers: [
         { text: 'Description', value: 'description' },
         { text: 'Transaction ID', value: 'transaction_id' },
@@ -126,96 +128,116 @@ export default {
         scope3: 0
       },
       monthlyEmissions: {}
-    }
+    };
   },
   computed: {
     filteredMonthlyEmissions() {
-      const currentDate = new Date()
-      const currentMonth = currentDate.getMonth()
-      const currentYear = currentDate.getFullYear()
+      const currentDate = new Date();
+      const currentMonth = currentDate.getMonth();
+      const currentYear = currentDate.getFullYear();
       
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-      let result = {}
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      let result = {};
       
       for (let i = 0; i < 6; i++) {
-        const monthIndex = (currentMonth - i + 12) % 12
-        const yearOffset = (currentMonth - i) < 0 ? -1 : 0
-        const monthYear = `${months[monthIndex]} ${currentYear + yearOffset}`
-        result[monthYear] = this.monthlyEmissions[months[monthIndex]] || 0
+        const monthIndex = (currentMonth - i + 12) % 12;
+        const yearOffset = (currentMonth - i) < 0 ? -1 : 0;
+        const monthYear = `${months[monthIndex]} ${currentYear + yearOffset}`;
+        result[monthYear] = this.monthlyEmissions[months[monthIndex]] || 0;
       }
       
-      return result
+      return result;
     }
   },
   created() {
-    this.accessToken = localStorage.getItem('token'); // 토큰을 로컬 스토리지에서 가져옴
-    this.fetchEmissionsData() //월별 배출량
-    this.fetchTransactions()  //All transactions
-    this.fetchEmissionSources() //주요 배출원
-    this.fetchReductionSolutions()  //주요 감축 솔루션
+    this.accessToken = localStorage.getItem('token');
+    this.fetchData();
   },
   methods: {
-    fetchEmissionsData() {
+    async getToken() {
+      try {
+        const user = firebase.auth().currentUser;
+        if (user) {
+          const token = await user.getIdToken(true);
+          return token;
+        } else {
+          console.error('User not authenticated');
+          return null;
+        }
+      } catch (error) {
+        console.error('Error fetching token:', error);
+        return null;
+      }
+    },
+    async fetchData() {
+      const token = await this.getToken();
+      if (!token) return;
+
+      this.fetchEmissionsData(token);
+      this.fetchTransactions(token);
+      this.fetchEmissionSources(token);
+      this.fetchReductionSolutions(token);
+    },
+    fetchEmissionsData(token) {
       axios.get('http://localhost:8080/api/emissions', {
         headers: {
-          Authorization: `Bearer ${this.accessToken}`
+          Authorization: `Bearer ${token}`
         }
       })
         .then(response => {
-          this.emissions = response.data.data.emissions
-          this.reductions = response.data.data.reductions
-          this.monthlyEmissions = response.data.data.monthlyEmissions
+          this.emissions = response.data.data.emissions;
+          this.reductions = response.data.data.reductions;
+          this.monthlyEmissions = response.data.data.monthlyEmissions;
         })
         .catch(error => {
-          console.error('There was an error fetching emissions data!', error)
-        })
+          console.error('There was an error fetching emissions data!', error);
+        });
     },
-    fetchTransactions() {
+    fetchTransactions(token) {
       axios.get('http://localhost:8080/api/transactions', {
         headers: {
-          Authorization: `Bearer ${this.accessToken}`
+          Authorization: `Bearer ${token}`
         }
       })
         .then(response => {
-          this.transactions = response.data.data
+          this.transactions = response.data.data;
         })
         .catch(error => {
-          console.error('There was an error fetching transactions!', error)
-        })
+          console.error('There was an error fetching transactions!', error);
+        });
     },
-    fetchEmissionSources() {
+    fetchEmissionSources(token) {
       axios.get('http://localhost:8080/api/emissionSources', {
         headers: {
-          Authorization: `Bearer ${this.accessToken}`
+          Authorization: `Bearer ${token}`
         }
       })
         .then(response => {
-          this.emissionSources = response.data.data
+          this.emissionSources = response.data.data;
         })
         .catch(error => {
-          console.error('There was an error fetching emission sources!', error)
-        })
+          console.error('There was an error fetching emission sources!', error);
+        });
     },
-    fetchReductionSolutions() {
+    fetchReductionSolutions(token) {
       axios.get('http://localhost:8080/api/reductionSolutions', {
         headers: {
-          Authorization: `Bearer ${this.accessToken}`
+          Authorization: `Bearer ${token}`
         }
       })
         .then(response => {
-          this.reductionSolutions = response.data.data
+          this.reductionSolutions = response.data.data;
         })
         .catch(error => {
-          console.error('There was an error fetching reduction solutions!', error)
-        })
+          console.error('There was an error fetching reduction solutions!', error);
+        });
     },
     download(id) {
-      console.log(`Download item with id: ${id}`)
+      console.log(`Download item with id: ${id}`);
     }
   }
-}
+};
 </script>
-
 
 <style>
 .gradient-card-one {

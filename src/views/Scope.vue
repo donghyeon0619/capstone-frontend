@@ -57,12 +57,13 @@
 
 <script>
 import axios from 'axios';
+import firebase from 'firebase/app';
+import 'firebase/auth';
 
 export default {
   data: () => ({
     tab: 'one',
     toggle: null,
-    accesstoken:null,
     recordsScope1: [],
     recordsScope2: [],
     headers: [
@@ -117,7 +118,7 @@ export default {
   computed: {
     filteredRecordsScope1() {
       return this.toggle 
-        ? this.recordsScope1.filter(record => record.type === this.toggle)
+        ? this.recordsScope1.filter(record => record.scopeOptions === this.toggle)
         : this.recordsScope1;
     },
     filteredRecordsScope2() {
@@ -126,17 +127,34 @@ export default {
   },
 
   mounted() {
-    this.accessToken = localStorage.getItem('token');
     this.fetchRecordsScope1();
     this.fetchRecordsScope2();
   },
 
   methods: {
+    async getToken() {
+      try {
+        const user = firebase.auth().currentUser;
+        if (user) {
+          const token = await user.getIdToken(true);
+          return token;
+        } else {
+          console.error('User not authenticated');
+          return null;
+        }
+      } catch (error) {
+        console.error('Error fetching token:', error);
+        return null;
+      }
+    },
     async fetchRecordsScope1() {
+      const token = await this.getToken();
+      if (!token) return;
+      
       try {
         const response = await axios.get('http://localhost:8080/api/scope1/records', {
           headers: {
-            Authorization: `Bearer ${this.accessToken}`
+            Authorization: `Bearer ${token}`
           }
         });
         this.recordsScope1 = response.data.data;
@@ -145,10 +163,13 @@ export default {
       }
     },
     async fetchRecordsScope2() {
+      const token = await this.getToken();
+      if (!token) return;
+
       try {
         const response = await axios.get('http://localhost:8080/api/scope2/records', {
           headers: {
-            Authorization: `Bearer ${this.accessToken}`
+            Authorization: `Bearer ${token}`
           }
         });
         console.log("scope2:", response.data.data);
