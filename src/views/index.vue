@@ -103,7 +103,6 @@ export default {
   data() {
     return {
       activeTab: 0,
-      accessToken: null,
       headers: [
         { text: 'Description', value: 'description' },
         { text: 'Transaction ID', value: 'transaction_id' },
@@ -150,7 +149,6 @@ export default {
     }
   },
   created() {
-    this.accessToken = localStorage.getItem('token');
     this.fetchData();
   },
   methods: {
@@ -158,7 +156,7 @@ export default {
       try {
         const user = firebase.auth().currentUser;
         if (user) {
-          const token = await user.getIdToken(true);
+          const token = await user.getIdToken(true); // true를 전달하여 강제 갱신
           return token;
         } else {
           console.error('User not authenticated');
@@ -238,6 +236,7 @@ export default {
   }
 };
 </script>
+
 
 <style>
 .gradient-card-one {
